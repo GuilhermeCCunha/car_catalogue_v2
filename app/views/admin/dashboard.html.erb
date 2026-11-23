@@ -37,5 +37,6 @@
   <br>
 <% end %>
 <div class="d-flex flex-column align-items-center">
+  <%= link_to t('links.edit_account'), edit_user_registration_path %>
   <%= link_to t('links.sign_out'), destroy_user_session_path, method: :delete, data: { turbo_method: :delete } %>
 </div>

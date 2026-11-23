@@ -31,3 +31,9 @@
         password: Senha
         password_confirmation: Confirme sua senha
         remember_me: Lembre-se de mim
+    errors:
+      models:
+        user:
+          attributes:
+            base:
+              admin_cannot_be_deleted: Um admin não pode ser excluído.

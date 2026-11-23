@@ -8,5 +8,6 @@
     <p class="fs-4"><%= t('.admin_access_text') %></p>
     <%= link_to t('titles.dashboard'), admin_dashboard_path, class:"btn btn-primary btn-lg mb-3", role:"button" %>
   <% end %>
+  <%= link_to t('links.edit_account'), edit_user_registration_path %>
   <%= link_to t('links.sign_out'), destroy_user_session_path, method: :delete, data: { turbo_method: :delete } %>
 </div>

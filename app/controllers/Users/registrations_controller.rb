@@ -25,9 +25,14 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # end
 
   # DELETE /resource
-  # def destroy
-  #   super
-  # end
+  def destroy
+    if resource.admin?
+      set_flash_message! :alert, :admin_cannot_delete_their_own_account
+      redirect_to edit_user_registration_path
+    else
+      super
+    end
+  end
 
   # GET /resource/cancel
   # Forces the session data which is usually expired after sign

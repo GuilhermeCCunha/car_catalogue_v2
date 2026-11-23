@@ -7,3 +7,9 @@ en:
       brand: 
         one: Brand
         other: Brands
+    errors:
+      models:
+        user:
+          attributes:
+            base:
+              admin_cannot_be_deleted: An admin cannot be deleted.
