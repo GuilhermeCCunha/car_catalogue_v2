@@ -1,6 +1,7 @@
 class CarsController < ApplicationController
   before_action :set_car, only: %i[ show edit update destroy ]
-  before_action :set_brand_options, only: [:new, :create, :edit, :update]
+  before_action :set_brand_options, only: %i[ new create edit update ]
+  before_action :authenticate_user!, only: %i[ new create edit update destroy ]
 
   # GET /cars or /cars.json
   def index
