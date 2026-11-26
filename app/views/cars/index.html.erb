@@ -1,31 +1,35 @@
 <p style="color: green"><%= notice %></p>
 
-<% if @cars.count > 0 %>
+<% if @cars.any? %>
 
   <h1><%= Car.model_name.human(count: @cars.count) %></h1>
-  <table class="table table-hover border-top">
-    <thead>
-      <tr>
-        <th><%= @cars.human_attribute_name(:description) %></th>
-        <th><%= @cars.human_attribute_name(:year) %></th>
-        <th><%= @cars.human_attribute_name(:url_image) %></th>
-        <th colspan="3"></th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <% @cars.each do |car| %>
+  <div class="table-responsive">
+    <table class="table table-hover border-top">
+      <thead>
         <tr>
-          <td><%= car.description %></td>
-          <td><%= car.year %></td>
-          <td><%= image_tag car_url_image(car), size: "125x80", alt: "#{car.description} image" %></td>
-          <td><%= link_to t('links.show'), car, class: "link-primary link-underline-opacity-0 link-underline-opacity-100-hover" %></td>
-          <td><%= link_to t('links.edit'), edit_car_path(car), class: "link-primary link-underline-opacity-0 link-underline-opacity-100-hover" %></td>
-          <td><%= link_to t('links.delete'), car, data: { turbo_method: :delete, turbo_confirm: t('messages.confirm') }, class: "link-primary link-underline-opacity-0 link-underline-opacity-100-hover" %></td>
+          <th><%= @cars.human_attribute_name(:description) %></th>
+          <th><%= @cars.human_attribute_name(:year) %></th>
+          <th><%= @cars.human_attribute_name(:url_image) %></th>
+          <th colspan="<%= user_signed_in? ? 3 : 1 %>"></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+
+      <tbody>
+        <% @cars.each do |car| %>
+          <tr>
+            <td><%= car.description %></td>
+            <td><%= car.year %></td>
+            <td><%= image_tag car_url_image(car), size: "125x80", alt: "#{car.description} image" %></td>
+            <td><%= link_to t('links.show'), car, class: "link-primary link-underline-opacity-0 link-underline-opacity-100-hover" %></td>
+            <% if user_signed_in? %>
+              <td><%= link_to t('links.edit'), edit_car_path(car), class: "link-primary link-underline-opacity-0 link-underline-opacity-100-hover" %></td>
+              <td><%= link_to t('links.delete'), car, data: { turbo_method: :delete, turbo_confirm: t('messages.confirm') }, class: "link-primary link-underline-opacity-0 link-underline-opacity-100-hover" %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 
 <% else %>
 
@@ -40,4 +44,6 @@
 
 <br>
 
-<%= link_to t('new.car'), new_car_path, class:"btn btn-primary" %>
+<% if user_signed_in? %>
+  <%= link_to t('new.car'), new_car_path, class:"btn btn-primary" %>
+<% end %>
