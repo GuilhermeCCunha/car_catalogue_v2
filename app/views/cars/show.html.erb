@@ -28,6 +28,8 @@
 
 </form>
 
-<%= link_to t('links.edit'), edit_car_path(@car), class:"btn btn-primary" %> |
-<%= link_to t('links.back_to') + " #{@car.brand.brand_name}", @car.brand, class:"btn btn-primary"  %> |
+<% if user_signed_in? %>
+  <%= link_to t('links.edit'), edit_car_path(@car), class:"btn btn-primary" %> |
+<% end %>
+<%= link_to t('links.back_to') + " #{@car.brand.brand_name}", @car.brand, class:"btn btn-primary" %> |
 <%= link_to t('links.back_to') + " #{Car.model_name.human(count: :many)}", cars_path, class:"btn btn-primary" %>
