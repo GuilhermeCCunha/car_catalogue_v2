@@ -44,6 +44,10 @@ pt-BR:
     home: "Início"
     profile: "Perfil"
     dashboard: "Painel"
+  theme_selector:
+    auto: "Automático"
+    dark: "Escuro"
+    light: "Claro"
   titles:
     profile: "Perfil da Conta"
     dashboard: "Painel do Admin"

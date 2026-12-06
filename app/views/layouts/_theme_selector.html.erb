@@ -1,0 +1,44 @@
+<div class="nav-item dropdown" data-controller="theme" >
+  <button class="btn btn-link nav-link py-2 px-0 px-lg-2 dropdown-toggle d-flex align-items-center text-light"
+          id="bd-theme"
+          type="button"
+          aria-expanded="false"
+          data-bs-toggle="dropdown"
+          data-bs-display="static"
+          aria-label="Select theme">
+    <i class="bi my-1 text-light" data-theme-target="activeIcon"></i>
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme">
+    <li>
+      <button type="button"
+              class="dropdown-item d-flex align-items-center" 
+              data-theme-target="button" 
+              data-theme-value="light" 
+              data-action="click->theme#setTheme">
+        <i class="bi me-2"></i>
+        <%= t('theme_selector.light') %>
+      </button>
+    </li>
+    <li>
+      <button type="button" 
+              class="dropdown-item d-flex align-items-center"
+              data-theme-target="button"
+              data-theme-value="dark"
+              data-action="click->theme#setTheme">
+        <i class="bi me-2"></i>
+        <%= t('theme_selector.dark') %>
+      </button>
+    </li>
+    <li>
+      <button type="button"
+              class="dropdown-item d-flex align-items-center" 
+              data-theme-target="button" 
+              data-theme-value="auto" 
+              data-action="click->theme#setTheme">
+        <i class="bi me-2"></i>
+        <%= t('theme_selector.auto') %>
+      </button>
+    </li>
+  </ul>
+</div>

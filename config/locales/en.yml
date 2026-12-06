@@ -75,6 +75,10 @@ en:
     home: "Home"
     profile: "Profile"
     dashboard: "Dashboard"
+  theme_selector:
+    auto: "Auto"
+    dark: "Dark"
+    light: "Light"
   titles:
     profile: "Account Profile"
     dashboard: "Admin Dashboard"
