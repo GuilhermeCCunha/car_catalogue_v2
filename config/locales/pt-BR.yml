@@ -66,8 +66,9 @@ pt-BR:
         one: "Carro da %{brand_name}"
         other: "Carros da %{brand_name}"
   empty:
-    car: "Nenhum carro cadastrado."
-    brand: "Nenhuma marca cadastrada."
+    car: "Nenhum carro cadastrado"
+    brand: "Nenhuma marca cadastrada"
+    brand_required: "Cadastre uma marca antes de criar um carro."
   error:
     one: "erro"
     other: "erros" 

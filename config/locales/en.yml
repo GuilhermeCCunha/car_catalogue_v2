@@ -97,8 +97,9 @@ en:
         one: "%{brand_name} Car"
         other: "%{brand_name} Cars"
   empty:
-    car: "No car registered."
-    brand: "No brand registered."
+    car: "No cars available"
+    brand: "No brands available"
+    brand_required: "Add a brand before creating a car."
   error:
     one: "error"
     other: "errors"

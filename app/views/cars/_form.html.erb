@@ -4,9 +4,9 @@
       <h2><%= pluralize(car.errors.count, t('error', count: car.errors.count)) %> <%= t('error_explanation.car', count: car.errors.count) %></h2>
 
       <ul>
-      <% car.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
+        <% car.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
       </ul>
     </div>
   <% end %>
@@ -29,10 +29,18 @@
 
   <div class="mb-3">
     <%= form.label :brand_id, class: "form-label" %>
-    <%= form.select("brand_id", @brand_options, { include_blank: t('messages.select_box') }, class:"form-select") %>
+
+    <% if @brand_options.present? %>
+      <%= form.select :brand_id, @brand_options, { include_blank: t('messages.select_box') }, class: "form-select" %>
+    <% else %>
+      <%= form.select :brand_id, @brand_options, { include_blank: t('empty.brand') }, class: "form-select is-invalid", disabled: true %>
+      <div class="form-text text-danger">
+        <%= t('empty.brand_required') %>
+      </div>
+    <% end %>
   </div>
 
   <div class="mb-4">
-    <%= form.submit nil, class:"btn btn-primary" %>
+    <%= form.submit nil, class: "btn btn-primary", disabled: @brand_options.blank? %>
   </div>
 <% end %>

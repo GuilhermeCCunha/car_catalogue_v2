@@ -45,5 +45,27 @@
 <br>
 
 <% if user_signed_in? %>
-  <%= link_to t('new.car'), new_car_path, class:"btn btn-primary" %>
+  <% if @has_brands %>
+    <%= link_to t('new.car'), new_car_path, class: "btn btn-primary" %>
+  <% else %>
+    <div class="text-center">
+      <div class="collapse empty-brand-alert">
+        <button class="btn btn-outline-danger btn-sm px-3 d-inline-flex align-items-center gap-1"
+                type="button" data-bs-toggle="collapse"
+                data-bs-target=".empty-brand-alert" aria-expanded="false">
+          <i class="bi bi-exclamation-circle"></i>
+          <span><%= t('empty.brand') %></span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+      </div>
+      <div class="collapse show empty-brand-alert">
+        <div class="alert alert-danger alert-dismissible border-0 text-center mx-md-5 mb-0" role="alert">
+          <p class="fw-bold mb-1"><%= t('empty.brand') %></p>
+          <p class="fw-bold mb-1"><%= t('empty.brand_required') %></p>
+          <%= link_to t('new.brand'), new_brand_path, class: "btn btn-primary" %>
+          <button type="button" class="btn-close" data-bs-toggle="collapse" data-bs-target=".empty-brand-alert" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  <% end %>
 <% end %>

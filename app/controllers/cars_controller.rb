@@ -6,6 +6,7 @@ class CarsController < ApplicationController
   # GET /cars or /cars.json
   def index
     @cars = Car.all
+    @has_brands = Brand.exists?
   end
 
   # GET /cars/1 or /cars/1.json
