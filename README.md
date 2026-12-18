@@ -31,7 +31,57 @@ This project provides a `docker-compose.yml` file containing **PostgreSQL**, **p
 
 ## Demonstration
 
+### Changing Language
 
+![car_catalogue_v2_language_selector](https://github.com/user-attachments/assets/590a0427-00f3-4c2c-a083-be17679720f7)
+
+### Changing Themes
+
+![car_catalogue_v2_theme_selector](https://github.com/user-attachments/assets/e3e3f5ef-645c-4be0-add5-af8e3ffec144)
+
+### Signing In
+
+![car_catalogue_v2_sign_in](https://github.com/user-attachments/assets/38eaaae1-9068-4f44-a422-a62e7d2ae052)
+
+### Banning a User
+
+![car_catalogue_v2_ban_user](https://github.com/user-attachments/assets/7029c416-6597-426f-bba0-b28fe66fb81a)
+
+### Viewing Emails (Development)
+
+![car_catalogue_v2_mailcatcher](https://github.com/user-attachments/assets/cfde41fe-5f82-45a5-868c-a3b487ac0fd4)
+
+### Creating
+
+All required form fields include validation.
+
+#### Brand
+
+![car_catalogue_v2_creating_brand](https://github.com/user-attachments/assets/d0615f16-40e5-46f0-95d9-9f9cfd9e1607)
+
+#### Car
+
+![car_catalogue_v2_creating_car](https://github.com/user-attachments/assets/8ab19f36-ec6a-4a15-bdd9-befda8aa5981)
+
+### Editing
+
+#### Brand
+
+![car_catalogue_v2_editing_brand](https://github.com/user-attachments/assets/8f3b54f3-1d26-4b7b-b81b-6823730c77d6)
+
+#### Car
+
+![car_catalogue_v2_editing_car](https://github.com/user-attachments/assets/a6d94160-c12c-4257-b9f9-2fe5b7f1642b)
+
+### Deleting
+
+#### Brand
+
+![car_catalogue_v2_deleting_brand](https://github.com/user-attachments/assets/b77af426-a745-4ec8-aba8-be320e878bb3)
+
+#### Car
+
+![car_catalogue_v2_deleting_car](https://github.com/user-attachments/assets/936b3890-4ea3-46c4-85f0-797ec9fd249e)
 
 ## Getting Started
 
