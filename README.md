@@ -8,11 +8,40 @@ English |
 [![GitHub repo size][github-img]][github-url]
 [![GitHub last commit][github-commit]][github-url]
 
+__An app to register your favorite cars.__
 
+**What's new in V2:** While the original project focused on basic CRUD operations and internationalization,
+V2 introduces authentication and role-based access control.
+Create, edit, and delete operations are restricted to signed-in users,
+while the **Admin Dashboard** is reserved exclusively for admin accounts to manage and ban users.
+It also adds password recovery (tested locally via **MailCatcher**) and a **Light/Dark/Auto** theme selector.
 
 ## Table of contents
 
-
+* [Services](#services)
+* [Features](#features)
+* [Demonstration](#demonstration)
+  * [Changing Language](#changing-language)
+  * [Changing Themes](#changing-themes)
+  * [Signing In](#signing-in)
+  * [Banning a User](#banning-a-user)
+  * [Viewing Emails (Development)](#viewing-emails-development)
+  * [Creating](#creating)
+    * [Brand](#brand)
+    * [Car](#car)
+  * [Editing](#editing)
+    * [Brand](#brand-1)
+    * [Car](#car-1)
+  * [Deleting](#deleting)
+    * [Brand](#brand-2)
+    * [Car](#car-2)
+* [Getting Started](#getting-started)
+* [Development server](#development-server)
+  * [📬 MailCatcher (Optional)](#-mailcatcher-optional)
+* [Production server](#production-server)
+* [Author](#author)
+* [Show your support](#show-your-support)
+* [License](#license)
 
 ## Services
 
@@ -44,6 +73,8 @@ This project provides a `docker-compose.yml` file containing **PostgreSQL**, **p
 ![car_catalogue_v2_sign_in](https://github.com/user-attachments/assets/38eaaae1-9068-4f44-a422-a62e7d2ae052)
 
 ### Banning a User
+
+The first account created becomes **admin** (and cannot be banned or deleted). Subsequent accounts default to **regular**.
 
 ![car_catalogue_v2_ban_user](https://github.com/user-attachments/assets/7029c416-6597-426f-bba0-b28fe66fb81a)
 
@@ -113,6 +144,12 @@ Only if the database has not been created yet, run:
 rails db:prepare
 # or
 rails db:create db:migrate
+```
+
+(Optional) Alternatively, you can reset the database and populate it with sample brands and cars (warning: this drops the existing development database):
+
+```bash
+rails dev:setup
 ```
 
 To start a local development server, run:
